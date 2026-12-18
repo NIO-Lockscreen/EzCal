@@ -37,6 +37,23 @@ const DEFAULT_SETTINGS: Settings = {
 };
 
 function App() {
+    const webVersionNoticeKey = 'davisd.simplycal.web-version-notice.dismissed';
+    const [webVersionNoticeDismissed, setWebVersionNoticeDismissed] = useState(() => {
+      try {
+        return window.localStorage.getItem(webVersionNoticeKey) === '1';
+      } catch {
+        return false;
+      }
+    });
+    function dismissWebVersionNotice() {
+      setWebVersionNoticeDismissed(true);
+      try {
+        window.localStorage.setItem(webVersionNoticeKey, '1');
+      } catch {
+        // The banner can still be closed when storage is disabled.
+      }
+    }
+
     // --- State ---
     const [history, setHistory] = useState<LogEntry[]>([]);
     const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
@@ -594,15 +611,27 @@ function App() {
                 </div>
             </header>
 
-            <aside id="web-version-notice" lang="en" aria-label="iOS app announcement" className="mx-0 mb-5 relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border px-4 py-2.5 border-orange-200 bg-orange-50 text-slate-950">
-              <div className="min-w-0">
-                <strong className="block text-sm font-bold">Now on iOS</strong>
-                <p className="mt-0.5 text-xs leading-relaxed text-slate-700">This web version will no longer receive updates.</p>
-              </div>
-              <a href="https://apps.apple.com/no/app/simplycal/id6763246649" aria-label="Get SimplyCal on the App Store" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-orange-800 text-white hover:bg-orange-900 focus-visible:outline-orange-900">
-                View on the App Store
-              </a>
-            </aside>
+            {!webVersionNoticeDismissed && (
+              <aside id="web-version-notice" lang="en" aria-label="iOS app announcement" className="mx-0 mb-5 relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border px-4 py-2.5 pr-14 border-orange-200 bg-orange-50 text-slate-950">
+                <div className="min-w-0">
+                  <strong className="block text-sm font-bold">Now on iOS</strong>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-700">This web version will no longer receive updates.</p>
+                </div>
+                <a href="https://apps.apple.com/no/app/simplycal/id6763246649" aria-label="Get SimplyCal on the App Store" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-orange-800 text-white hover:bg-orange-900 focus-visible:outline-orange-900">
+                  View on the App Store
+                </a>
+                <button
+                  type="button"
+                  aria-label="Dismiss iOS announcement"
+                  onClick={dismissWebVersionNotice}
+                  className="absolute right-1 top-1 inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 text-orange-900 hover:bg-orange-100 focus-visible:outline-orange-900"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </aside>
+            )}
 
             {/* Stats Card */}
             <div className="bg-white/60 backdrop-blur-xl rounded-[32px] p-6 shadow-sm border border-white/50 mb-6 animate-pop-in relative">
