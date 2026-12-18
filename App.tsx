@@ -594,6 +594,16 @@ function App() {
                 </div>
             </header>
 
+            <aside id="web-version-notice" lang="en" aria-label="iOS app announcement" className="mx-0 mb-5 relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border px-4 py-2.5 border-orange-200 bg-orange-50 text-slate-950">
+              <div className="min-w-0">
+                <strong className="block text-sm font-bold">Now on iOS</strong>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-700">This web version will no longer receive updates.</p>
+              </div>
+              <a href="https://apps.apple.com/no/app/simplycal/id6763246649" aria-label="Get SimplyCal on the App Store" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-orange-800 text-white hover:bg-orange-900 focus-visible:outline-orange-900">
+                View on the App Store
+              </a>
+            </aside>
+
             {/* Stats Card */}
             <div className="bg-white/60 backdrop-blur-xl rounded-[32px] p-6 shadow-sm border border-white/50 mb-6 animate-pop-in relative">
                 <div className="flex items-center justify-between mb-4 relative min-h-[32px]">
